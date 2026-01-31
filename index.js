@@ -3,10 +3,12 @@ const app = express();
 const dotenv = require('dotenv');
 dotenv.config();
 const port = process.env.PORT;
+const cors = require('cors');
 const connection = require('./connection');
 
+app.use(cors());
 app.get('/departments', (req, res) => {
-    connection.query('SELECT * FROM robogarden_recentlywe.departments', (err, results) => {
+    connection.query('SELECT * FROM departments', (err, results) => {
         if (err) throw err;
         return res.json(results);
     });
